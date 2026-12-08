@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apink｜清純女團代名詞 · Forever Panda</title>
+
+  <!-- Google Fonts: Zen Maru Gothic (圓體) & Quicksand (英數圓體) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Quicksand"', '"Zen Maru Gothic"', 'sans-serif'],
+            display: ['"Quicksand"', '"Zen Maru Gothic"', 'sans-serif'],
+          },
+          colors: {
+            apink: {
+              bg: '#FFF9FB',
+              soft: '#FDECF3',
+              milk: '#F8C8DC',
+              berry: '#F29CB8',
+              deep: '#E07A9E',
+              text: '#3D3638',
+              muted: '#7A6F73',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(242, 156, 184, 0.22)',
+            card: '0 4px 20px -4px rgba(61, 54, 56, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 基礎圓體與柔和捲動條設定 */
+    body {
+      font-family: 'Quicksand', 'Zen Maru Gothic', sans-serif;
+      background-color: #FFF9FB;
+      color: #3D3638;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 草莓牛奶漸層光暈背景 */
+    .hero-glow {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(248, 200, 220, 0.45) 0%, rgba(255, 249, 251, 0) 48%),
+        radial-gradient(circle at 82% 28%, rgba(242, 156, 184, 0.28) 0%, rgba(255, 249, 251, 0) 46%),
+        linear-gradient(180deg, #FFFFFF 0%, #FFF9FB 100%);
+    }
+
+    /* 細緻浮動動畫 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-apink-milk/60 selection:text-apink-text">
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-apink-milk/40">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- 簡約 Logo -->
+      <a href="#top" class="flex items-center gap-2 group">
+        <span class="w-3 h-3 rounded-full bg-apink-berry group-hover:scale-125 transition-transform duration-300"></span>
+        <span class="text-xl font-bold tracking-wider text-apink-text">Apink</span>
+      </a>
+
+      <!-- 錨點導覽 (桌面版) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-apink-muted">
+        <a href="#profile" class="hover:text-apink-deep transition-colors">基本檔案</a>
+        <a href="#members" class="hover:text-apink-deep transition-colors">現任成員</a>
+        <a href="#journey" class="hover:text-apink-deep transition-colors">團體特色</a>
+      </nav>
+
+      <!-- 即時訪客數小徽章 -->
+      <div
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-apink-soft/80 border border-apink-milk/70 text-xs sm:text-sm font-medium text-apink-text shadow-sm"
+        title="即時 Firebase 訪客統計"
+      >
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-apink-berry opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-apink-deep"></span>
+        </span>
+        <span class="text-apink-muted">Panda 訪客數：</span>
+        <span class="visitor-count font-bold text-apink-deep tabular-nums">...</span>
+      </div>
+    </div>
+
+    <!-- 手機版次導覽列 -->
+    <nav class="md:hidden flex items-center justify-center gap-6 py-2.5 border-t border-apink-milk/25 bg-white/70 text-xs font-medium text-apink-muted">
+      <a href="#profile" class="px-2 py-1 hover:text-apink-deep transition-colors">基本檔案</a>
+      <a href="#members" class="px-2 py-1 hover:text-apink-deep transition-colors">現任成員</a>
+      <a href="#journey" class="px-2 py-1 hover:text-apink-deep transition-colors">團體特色</a>
+    </nav>
+  </header>
+
+  <!-- ==================== 主內容區 ==================== -->
+  <main id="top" class="flex-1">
+
+    <!-- 1. Hero 視覺區 -->
+    <section class="hero-glow relative overflow-hidden pt-20 pb-24 sm:pt-28 sm:pb-32 px-5 sm:px-8">
+      <!-- 極簡裝飾圓形 -->
+      <div class="pointer-events-none absolute -top-12 -right-12 w-56 h-56 rounded-full bg-apink-milk/30 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-6 left-8 w-36 h-36 rounded-full bg-apink-berry/20 blur-2xl animate-float"></div>
+
+      <div class="max-w-3xl mx-auto text-center relative z-10">
+        <!-- 頂部小標籤 -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-apink-milk text-xs font-semibold tracking-widest text-apink-deep shadow-card mb-7">
+          <span>EST. 2011.04.19</span>
+          <span class="w-1 h-1 rounded-full bg-apink-berry"></span>
+          <span>STRAWBERRY MILK PINK</span>
+        </div>
+
+        <!-- 主標題 -->
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-apink-text mb-8">
+          Apink 團體介紹
+        </h1>
+
+        <!-- Apink 團體照片（含本地檔缺失時的可愛草莓牛奶色提示卡片） -->
+        <div class="w-full max-w-xs sm:max-w-sm mx-auto mb-10">
+          <div class="p-2.5 rounded-[2rem] bg-white/95 border border-apink-milk/70 shadow-soft">
+            <img
+              id="apink-hero-photo"
+              src="apink-group.jpg"
+              alt="Apink 團體照"
+              class="w-full h-auto rounded-3xl object-cover block"
+              onerror="this.classList.add('hidden'); document.getElementById('apink-photo-fallback').classList.remove('hidden');"
+            />
+            <div
+              id="apink-photo-fallback"
+              class="hidden rounded-3xl bg-gradient-to-b from-apink-soft to-apink-milk/50 border border-dashed border-apink-berry/60 py-14 px-6 flex flex-col items-center justify-center text-center"
+            >
+              <div class="w-16 h-16 rounded-full bg-white/90 shadow-card flex items-center justify-center text-3xl mb-4" aria-hidden="true">
+                🍓
+              </div>
+              <p class="text-base font-bold text-apink-deep mb-1.5">Apink 團體照預留區</p>
+              <p class="text-xs text-apink-muted leading-relaxed">
+                請將團體照命名為 <code class="px-1.5 py-0.5 rounded-md bg-white/80 text-apink-deep font-semibold">apink-group.jpg</code><br />
+                並放置於與此網頁相同的資料夾中即可顯示
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero 膠囊訪客統計標籤 -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-white border border-apink-milk shadow-soft">
+          <span class="text-base" aria-hidden="true">🌸</span>
+          <span class="text-sm text-apink-muted">Panda 訪客數：</span>
+          <span class="visitor-count text-lg font-bold text-apink-deep tabular-nums min-w-[2.5rem] text-center">
+            <span class="inline-block w-8 h-4 rounded-full bg-apink-milk/60 animate-pulse align-middle"></span>
+          </span>
+        </div>
+
+        <!-- 狀態提示文字 (僅在連線異常或尚未建立 Firestore 時低調顯示) -->
+        <p id="db-status-note" class="mt-3 text-xs text-apink-muted/85 hidden"></p>
+      </div>
+    </section>
+
+    <!-- 2. 基本檔案 (Basic Profile) -->
+    <section id="profile" class="py-16 sm:py-24 px-5 sm:px-8 max-w-5xl mx-auto scroll-mt-24">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold tracking-[0.2em] text-apink-deep uppercase">Profile</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-apink-text mt-2">基本檔案</h2>
+        <div class="w-10 h-1 rounded-full bg-apink-milk mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 卡片 1：團名含義 -->
+        <article class="bg-white rounded-3xl p-7 sm:p-8 border border-apink-milk/50 shadow-card hover:shadow-soft hover:-translate-y-0.5 transition-all duration-300">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-apink-soft text-apink-deep font-bold text-lg mb-4">
+            A
+          </div>
+          <h3 class="text-lg font-bold text-apink-text mb-2">團名含義</h3>
+          <p class="text-sm sm:text-base text-apink-muted leading-relaxed">
+            希望在各方面都能獲得滿分（A），並結合女生喜愛的粉紅色（Pink）。
+          </p>
+        </article>
+
+        <!-- 卡片 2：官方粉絲名 -->
+        <article class="bg-white rounded-3xl p-7 sm:p-8 border border-apink-milk/50 shadow-card hover:shadow-soft hover:-translate-y-0.5 transition-all duration-300">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-apink-soft text-lg mb-4" aria-hidden="true">
+            🐼
+          </div>
+          <h3 class="text-lg font-bold text-apink-text mb-2">官方粉絲名</h3>
+          <p class="text-sm sm:text-base text-apink-muted leading-relaxed">
+            <span class="font-bold text-apink-text">Panda</span>（粉紅熊貓）。
+          </p>
+        </article>
+
+        <!-- 卡片 3：官方應援色 -->
+        <article class="bg-white rounded-3xl p-7 sm:p-8 border border-apink-milk/50 shadow-card hover:shadow-soft hover:-translate-y-0.5 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-10 h-10 rounded-2xl bg-[#F8C8DC] border border-apink-berry/40 shadow-inner inline-block" title="#F8C8DC"></span>
+            <span class="w-6 h-6 rounded-full bg-[#F29CB8] border border-white shadow-sm -ml-4 inline-block" title="#F29CB8"></span>
+          </div>
+          <h3 class="text-lg font-bold text-apink-text mb-2">官方應援色</h3>
+          <p class="text-sm sm:text-base text-apink-muted leading-relaxed mb-3">
+            草莓牛奶色（Strawberry Milk Pink）。
+          </p>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-apink-muted">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-apink-bg border border-apink-milk/60">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F8C8DC]"></span> #F8C8DC
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-apink-bg border border-apink-milk/60">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F29CB8]"></span> #F29CB8
+            </span>
+          </div>
+        </article>
+
+        <!-- 卡片 4：出道作品 -->
+        <article class="bg-white rounded-3xl p-7 sm:p-8 border border-apink-milk/50 shadow-card hover:shadow-soft hover:-translate-y-0.5 transition-all duration-300">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-apink-soft text-lg mb-4" aria-hidden="true">
+            💿
+          </div>
+          <h3 class="text-lg font-bold text-apink-text mb-2">出道作品</h3>
+          <p class="text-sm sm:text-base text-apink-muted leading-relaxed">
+            迷你一輯《Seven Springs of Apink》，主打歌為〈I Don't Know〉。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 現任成員一覽 (Members) -->
+    <section id="members" class="py-16 sm:py-24 px-5 sm:px-8 bg-white/70 border-y border-apink-milk/35 scroll-mt-24">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div class="text-center sm:text-left">
+            <span class="text-xs font-bold tracking-[0.2em] text-apink-deep uppercase">Members</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-apink-text mt-2">現任成員一覽</h2>
+            <div class="w-10 h-1 rounded-full bg-apink-milk mx-auto sm:mx-0 mt-4"></div>
+          </div>
+
+          <!-- 檢視切換按鈕 (卡片 / 表格) -->
+          <div class="inline-flex self-center sm:self-auto p-1 rounded-full bg-apink-soft border border-apink-milk/60 text-xs font-semibold">
+            <button
+              id="btn-view-cards"
+              type="button"
+              class="px-4 py-2 rounded-full bg-white text-apink-deep shadow-sm transition-all"
+            >
+              卡片檢視
+            </button>
+            <button
+              id="btn-view-table"
+              type="button"
+              class="px-4 py-2 rounded-full text-apink-muted hover:text-apink-text transition-all"
+            >
+              表格檢視
+            </button>
+          </div>
+        </div>
+
+        <!-- 卡片檢視 -->
+        <div id="members-cards-view" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 朴初瓏 -->
+          <article class="bg-white rounded-3xl p-6 border border-apink-milk/60 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-apink-soft text-apink-deep font-bold text-base flex items-center justify-center">瓏</span>
+                <span class="text-xs font-semibold text-apink-muted bg-apink-bg px-3 py-1 rounded-full border border-apink-milk/50">1991.03.03</span>
+              </div>
+              <h3 class="text-xl font-bold text-apink-text mb-2">朴初瓏</h3>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2.5 py-1 rounded-full bg-apink-milk/45 text-apink-text text-xs font-medium">隊長</span>
+                <span class="px-2.5 py-1 rounded-full bg-apink-soft text-apink-deep text-xs font-medium">副唱</span>
+              </div>
+            </div>
+            <p class="text-sm text-apink-muted leading-relaxed pt-3 border-t border-apink-milk/30">
+              溫柔細心、詞曲創作（多首Fan Song作詞人）
+            </p>
+          </article>
+
+          <!-- 尹普美 -->
+          <article class="bg-white rounded-3xl p-6 border border-apink-milk/60 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-apink-soft text-apink-deep font-bold text-base flex items-center justify-center">美</span>
+                <span class="text-xs font-semibold text-apink-muted bg-apink-bg px-3 py-1 rounded-full border border-apink-milk/50">1993.08.13</span>
+              </div>
+              <h3 class="text-xl font-bold text-apink-text mb-2">尹普美</h3>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2.5 py-1 rounded-full bg-apink-milk/45 text-apink-text text-xs font-medium">主領舞</span>
+                <span class="px-2.5 py-1 rounded-full bg-apink-soft text-apink-deep text-xs font-medium">領唱</span>
+              </div>
+            </div>
+            <p class="text-sm text-apink-muted leading-relaxed pt-3 border-t border-apink-milk/30">
+              綜藝感極強、反差萌代表、YouTuber
+            </p>
+          </article>
+
+          <!-- 鄭恩地 -->
+          <article class="bg-white rounded-3xl p-6 border border-apink-milk/60 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-apink-soft text-apink-deep font-bold text-base flex items-center justify-center">地</span>
+                <span class="text-xs font-semibold text-apink-muted bg-apink-bg px-3 py-1 rounded-full border border-apink-milk/50">1993.08.18</span>
+              </div>
+              <h3 class="text-xl font-bold text-apink-text mb-2">鄭恩地</h3>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2.5 py-1 rounded-full bg-apink-milk/45 text-apink-text text-xs font-medium">第一主唱</span>
+              </div>
+            </div>
+            <p class="text-sm text-apink-muted leading-relaxed pt-3 border-t border-apink-milk/30">
+              爆發力高音、知名演員（《請回答1997》等）
+            </p>
+          </article>
+
+          <!-- 金南珠 -->
+          <article class="bg-white rounded-3xl p-6 border border-apink-milk/60 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-apink-soft text-apink-deep font-bold text-base flex items-center justify-center">珠</span>
+                <span class="text-xs font-semibold text-apink-muted bg-apink-bg px-3 py-1 rounded-full border border-apink-milk/50">1995.04.15</span>
+              </div>
+              <h3 class="text-xl font-bold text-apink-text mb-2">金南珠</h3>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2.5 py-1 rounded-full bg-apink-milk/45 text-apink-text text-xs font-medium">領唱</span>
+                <span class="px-2.5 py-1 rounded-full bg-apink-soft text-apink-deep text-xs font-medium">領舞</span>
+              </div>
+            </div>
+            <p class="text-sm text-apink-muted leading-relaxed pt-3 border-t border-apink-milk/30">
+              舞台表現力強、音樂劇與個人Solo活動
+            </p>
+          </article>
+
+          <!-- 吳夏榮 -->
+          <article class="bg-white rounded-3xl p-6 border border-apink-milk/60 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-apink-soft text-apink-deep font-bold text-base flex items-center justify-center">榮</span>
+                <span class="text-xs font-semibold text-apink-muted bg-apink-bg px-3 py-1 rounded-full border border-apink-milk/50">1996.07.19</span>
+              </div>
+              <h3 class="text-xl font-bold text-apink-text mb-2">吳夏榮</h3>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2.5 py-1 rounded-full bg-apink-milk/45 text-apink-text text-xs font-medium">副唱</span>
+                <span class="px-2.5 py-1 rounded-full bg-apink-soft text-apink-deep text-xs font-medium">忙內</span>
+              </div>
+            </div>
+            <p class="text-sm text-apink-muted leading-relaxed pt-3 border-t border-apink-milk/30">
+              團隊老么、電競與遊戲愛好者、戲劇演出
+            </p>
+          </article>
+        </div>
+
+        <!-- 表格檢視 (預設隱藏) -->
+        <div id="members-table-view" class="hidden overflow-x-auto bg-white rounded-3xl border border-apink-milk/60 shadow-card">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-apink-soft/70 text-apink-text text-xs sm:text-sm font-bold border-b border-apink-milk/50">
+                <th class="py-4 px-6">藝名 / 本名</th>
+                <th class="py-4 px-6">出生日期</th>
+                <th class="py-4 px-6">隊內擔當</th>
+                <th class="py-4 px-6">個人特色與代表領域</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-apink-milk/30 text-sm text-apink-muted">
+              <tr class="hover:bg-apink-bg/60 transition-colors">
+                <td class="py-4 px-6 font-bold text-apink-text">朴初瓏</td>
+                <td class="py-4 px-6 tabular-nums">1991.03.03</td>
+                <td class="py-4 px-6">隊長、副唱</td>
+                <td class="py-4 px-6">溫柔細心、詞曲創作（多首Fan Song作詞人）</td>
+              </tr>
+              <tr class="hover:bg-apink-bg/60 transition-colors">
+                <td class="py-4 px-6 font-bold text-apink-text">尹普美</td>
+                <td class="py-4 px-6 tabular-nums">1993.08.13</td>
+                <td class="py-4 px-6">主領舞、領唱</td>
+                <td class="py-4 px-6">綜藝感極強、反差萌代表、YouTuber</td>
+              </tr>
+              <tr class="hover:bg-apink-bg/60 transition-colors">
+                <td class="py-4 px-6 font-bold text-apink-text">鄭恩地</td>
+                <td class="py-4 px-6 tabular-nums">1993.08.18</td>
+                <td class="py-4 px-6">第一主唱</td>
+                <td class="py-4 px-6">爆發力高音、知名演員（《請回答1997》等）</td>
+              </tr>
+              <tr class="hover:bg-apink-bg/60 transition-colors">
+                <td class="py-4 px-6 font-bold text-apink-text">金南珠</td>
+                <td class="py-4 px-6 tabular-nums">1995.04.15</td>
+                <td class="py-4 px-6">領唱、領舞</td>
+                <td class="py-4 px-6">舞台表現力強、音樂劇與個人Solo活動</td>
+              </tr>
+              <tr class="hover:bg-apink-bg/60 transition-colors">
+                <td class="py-4 px-6 font-bold text-apink-text">吳夏榮</td>
+                <td class="py-4 px-6 tabular-nums">1996.07.19</td>
+                <td class="py-4 px-6">副唱、忙內</td>
+                <td class="py-4 px-6">團隊老么、電競與遊戲愛好者、戲劇演出</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 前成員柔和備註 -->
+        <p class="mt-8 text-center text-xs sm:text-sm text-apink-muted/85 leading-relaxed">
+          (註：前成員洪瑜暻於2013年為專注學業退團；孫娜恩於2022年4月因專注演員事業退出團體。)
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. 團體特色與發展歷程 (Journey) -->
+    <section id="journey" class="py-16 sm:py-24 px-5 sm:px-8 max-w-5xl mx-auto scroll-mt-24">
+      <div class="text-center mb-14">
+        <span class="text-xs font-bold tracking-[0.2em] text-apink-deep uppercase">Story & Milestones</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-apink-text mt-2">團體特色與發展歷程</h2>
+        <div class="w-10 h-1 rounded-full bg-apink-milk mx-auto mt-4"></div>
+      </div>
+
+      <!-- 簡約三大主題時間軸卡片 -->
+      <div class="space-y-6">
+        <!-- 主題 1 -->
+        <article class="relative bg-white rounded-3xl p-7 sm:p-9 border border-apink-milk/55 shadow-card hover:shadow-soft transition-shadow duration-300">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+            <div class="shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-apink-soft text-apink-deep font-bold text-lg">
+              01
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-apink-text mb-2.5">清純女團代名詞</h3>
+              <p class="text-sm sm:text-base text-apink-muted leading-relaxed">
+                在2011年性感與強勢女團盛行的時期，Apink憑藉鄰家女孩般的清新甜美風格殺出重圍，奠定「清純偶像」的標竿地位。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 主題 2 -->
+        <article class="relative bg-white rounded-3xl p-7 sm:p-9 border border-apink-milk/55 shadow-card hover:shadow-soft transition-shadow duration-300">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+            <div class="shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-apink-soft text-apink-deep font-bold text-lg">
+              02
+            </div>
+            <div class="w-full">
+              <h3 class="text-lg sm:text-xl font-bold text-apink-text mb-2.5">代表熱門歌曲</h3>
+              <p class="text-sm sm:text-base text-apink-muted leading-relaxed mb-4">
+                早期以〈Mr. Chu〉、〈NoNoNo〉、〈LUV〉橫掃各大音樂節目一位；後期成功轉型成熟魅力曲風，推出〈I'm So Sick〉、〈%% (Eung Eung)〉、〈Dumhdurum〉及〈Dilemma〉等佳作。
+              </p>
+              <!-- 粉色歌曲標籤 -->
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-apink-soft text-apink-deep text-xs font-semibold">〈Mr. Chu〉</span>
+                <span class="px-3 py-1 rounded-full bg-apink-soft text-apink-deep text-xs font-semibold">〈NoNoNo〉</span>
+                <span class="px-3 py-1 rounded-full bg-apink-soft text-apink-deep text-xs font-semibold">〈LUV〉</span>
+                <span class="px-3 py-1 rounded-full bg-apink-milk/50 text-apink-text text-xs font-semibold">〈I'm So Sick〉</span>
+                <span class="px-3 py-1 rounded-full bg-apink-milk/50 text-apink-text text-xs font-semibold">〈%% (Eung Eung)〉</span>
+                <span class="px-3 py-1 rounded-full bg-apink-milk/50 text-apink-text text-xs font-semibold">〈Dumhdurum〉</span>
+                <span class="px-3 py-1 rounded-full bg-apink-milk/50 text-apink-text text-xs font-semibold">〈Dilemma〉</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 主題 3 -->
+        <article class="relative bg-white rounded-3xl p-7 sm:p-9 border border-apink-milk/55 shadow-card hover:shadow-soft transition-shadow duration-300">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+            <div class="shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-apink-soft text-apink-deep font-bold text-lg">
+              03
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-apink-text mb-2.5">打破七年魔咒</h3>
+              <p class="text-sm sm:text-base text-apink-muted leading-relaxed">
+                作為橫跨K-pop二代與三代團的長壽女團，成員間感情深厚，不僅全員續約打破韓國偶像「七年魔咒」，即便部分成員個人合約分屬不同公司，仍持續維持團體回歸與週年活動。
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 頁尾 (Footer) ==================== -->
+  <footer class="bg-white border-t border-apink-milk/45 py-10 px-5 sm:px-8">
+    <div class="max-w-5xl mx-auto flex justify-center">
+      <button
+        type="button"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-apink-milk/75 hover:bg-apink-berry text-apink-text hover:text-white border border-apink-berry/50 font-bold text-sm shadow-soft transition-all duration-300 cursor-pointer"
+        aria-label="回到最前面"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+        <span>回到最前面</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== UI 互動腳本 (成員檢視切換) ==================== -->
+  <script>
+    (function setupViewSwitcher() {
+      const btnCards = document.getElementById('btn-view-cards');
+      const btnTable = document.getElementById('btn-view-table');
+      const cardsView = document.getElementById('members-cards-view');
+      const tableView = document.getElementById('members-table-view');
+
+      if (!btnCards || !btnTable || !cardsView || !tableView) return;
+
+      btnCards.addEventListener('click', () => {
+        cardsView.classList.remove('hidden');
+        tableView.classList.add('hidden');
+        btnCards.classList.add('bg-white', 'text-apink-deep', 'shadow-sm');
+        btnCards.classList.remove('text-apink-muted');
+        btnTable.classList.remove('bg-white', 'text-apink-deep', 'shadow-sm');
+        btnTable.classList.add('text-apink-muted');
+      });
+
+      btnTable.addEventListener('click', () => {
+        tableView.classList.remove('hidden');
+        cardsView.classList.add('hidden');
+        btnTable.classList.add('bg-white', 'text-apink-deep', 'shadow-sm');
+        btnTable.classList.remove('text-apink-muted');
+        btnCards.classList.remove('bg-white', 'text-apink-deep', 'shadow-sm');
+        btnCards.classList.add('text-apink-muted');
+      });
+    })();
+  </script>
+
+  <!-- ==================== Firebase Firestore 即時訪客統計 ==================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+    import { getFirestore, doc, setDoc, increment, onSnapshot } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDqAWVquVa-NhXbCVbGwPjXMfJsSMWQjBI",
+      authDomain: "apink1208-7adba.firebaseapp.com",
+      projectId: "apink1208-7adba",
+      storageBucket: "apink1208-7adba.firebasestorage.app",
+      messagingSenderId: "670747237603",
+      appId: "1:670747237603:web:ed4d471b0dcfda2ea1f9d6",
+      measurementId: "G-Z90CNEMG3B"
+    };
+
+    // 更新頁面上所有訪客數顯示元素
+    function renderVisitorCount(value) {
+      const formatted = typeof value === 'number' ? value.toLocaleString('zh-Hant') : value;
+      document.querySelectorAll('.visitor-count').forEach((el) => {
+        el.textContent = formatted;
+      });
+    }
+
+    function showStatusNote(message) {
+      const noteEl = document.getElementById('db-status-note');
+      if (noteEl) {
+        noteEl.textContent = message;
+        noteEl.classList.remove('hidden');
+      }
+    }
+
+    async function initVisitorCounter() {
+      try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const docRef = doc(db, 'site_stats', 'visitors');
+
+        // 監聽即時訪客數變化
+        onSnapshot(
+          docRef,
+          (snapshot) => {
+            if (snapshot.exists()) {
+              const data = snapshot.data();
+              renderVisitorCount(data.count ?? 0);
+            } else {
+              renderVisitorCount(0);
+            }
+          },
+          (error) => {
+            console.error('Firestore onSnapshot error:', error);
+            renderVisitorCount('--');
+            showStatusNote('尚未偵測到 Firestore 資料庫或權限規則尚未發布，請確認 Firebase 控制台設定。');
+          }
+        );
+
+        // 每個瀏覽器工作階段僅累加一次訪客數
+        if (!sessionStorage.getItem('apink_visited_session')) {
+          await setDoc(docRef, { count: increment(1) }, { merge: true });
+          sessionStorage.setItem('apink_visited_session', 'true');
+        }
+      } catch (err) {
+        console.error('Firebase visitor counter initialization failed:', err);
+        renderVisitorCount('--');
+        showStatusNote('Firebase 連線異常，請確認已在控制台建立 Cloud Firestore 並發布安全性規則。');
+      }
+    }
+
+    initVisitorCounter();
+  </script>
+</body>
+</html>
